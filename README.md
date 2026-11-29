@@ -6,7 +6,7 @@ A tower defense game where you protect a hospital's network. Infected packets tr
 
 **Play it online:** [Packet Guardian](https://USERNAME.github.io/Packet-Guardian-Network-Defense-Game/GAME-FILE.html)
 
-**Or run it locally:** download [`Packet Guardian_ Hospital Network Defense (1).html`](GAME-FILE.html) from this repo and open it in any modern browser. No install or server needed.
+**Or run it locally:** download (https://github.com/Mo200909/Packet-Guardian-Network-Defense-Game/blob/main/Packet%20Guardian_%20Hospital%20Network%20Defense%20(1).html) from this repo and open it in any modern browser. No install or server needed.
 
 ## How to play
 
