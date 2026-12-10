@@ -331,8 +331,9 @@ function drawPacket(p,c){if(p.d<0)return;const q=posAt(p.d);let x=q.x,y=q.y;cons
   else if(p.kind==='ddos'){ctx.fillStyle='#000';ctx.fillRect(x-1.5,y-1.5,3,3);}
   else{ctx.fillStyle='#000080';for(let i=0;i<3;i++)ctx.fillRect(x-s/4,y-s/4+i*s/4,s/2,1.5);}
   if(p.kind==='boss'){const bw=60;bevel(x-bw/2,T-12,bw,7,true);ctx.fillStyle='#9cff12';ctx.fillRect(x-bw/2+1,T-11,(bw-2)*p.hp/p.maxHp,5);}
-  if(!p.label)return;ctx.font=`9px ${UI}`;const tw=ctx.measureText(p.label).width+6;ctx.fillStyle=toxic?'#000000':'#ffffe1';ctx.fillRect(x-tw/2,T+s+3,tw,12);ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.strokeRect(x-tw/2-0.5,T+s+2.5,tw+1,13);
-  ctx.fillStyle=toxic?'#9cff12':'#000000';ctx.fillText(p.label,x,T+s+9.5);}
+  /* Port label: clamp its center so the tag never hangs off the canvas edge while a packet enters */
+  if(!p.label)return;ctx.font=`9px ${UI}`;const tw=ctx.measureText(p.label).width+6,lx=Math.max(tw/2+2,Math.min(W-tw/2-2,x));ctx.fillStyle=toxic?'#000000':'#ffffe1';ctx.fillRect(lx-tw/2,T+s+3,tw,12);ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.strokeRect(lx-tw/2-0.5,T+s+2.5,tw+1,13);
+  ctx.fillStyle=toxic?'#9cff12':'#000000';ctx.fillText(p.label,lx,T+s+9.5);}
 function drawEffects(){ctx.save();ctx.lineCap='butt';ctx.textAlign='center';ctx.textBaseline='middle';
   for(const b of S.beams){ctx.globalAlpha=b.life/0.15;ctx.strokeStyle=b.col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(b.x1,b.y1);ctx.lineTo(b.x2,b.y2);ctx.stroke();}
   for(const p of S.parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;if(p.ch){ctx.font='11px "Courier New",monospace';ctx.fillText(p.ch,p.x,p.y);}else ctx.fillRect(p.x-2,p.y-2,4,4);}
