@@ -5,7 +5,11 @@
 A tower defense game where you protect a hospital's network. Infected packets travel from the Internet toward the hospital's files, and you build security tools to stop them. It is styled as a 90s desktop that gets taken over by Matrix-style code as you lose.
 
 
-** Run it locally:** Download the raw file from this repo and open it in any modern browser. No install or server needed.
+**Play online:** https://mo200909.github.io/Packet-Guardian-Network-Defense-Game/
+
+**Run it locally:** Download `index.html` from this repo and open it in any modern browser. No install or server needed.
+
+**Hear the music:** [audio/Packet Guardian music demo.mp3](audio/Packet%20Guardian%20music%20demo.mp3) is a 59-second recording of one real run with no towers, from full health to network lost. The music distorts as system health drops.
 
 ## How to play
 
@@ -47,4 +51,4 @@ The real lesson they point to is that neither paying nor restoring is guaranteed
 
 ## Inspiration and assets
 
-The tower-defense mechanics (economy, upgrades, slowing towers, layered and boss enemies) are inspired by the tower-defense genre in general. No code, art, or sound from any other game is included. All visuals are drawn in code, and all sound is generated in the browser.
+During development, the AI was given a Bloons TD fan-game project as a design reference. The economy, upgrades, slowing tower, and layered and boss enemies were modeled on it. Bloons TD belongs to Ninja Kiwi; this project is not affiliated with them. No art or sound from that project or any other game is included. All visuals are drawn in code, and all in-game sound is generated in the browser (the music demo MP3 is a recording of that generated sound).
